@@ -1,0 +1,42 @@
+name: Build SageCalc Android App
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Gradle wrapper
+        run: gradle wrapper --gradle-version 8.4
+
+      - name: Build with Gradle
+        run: |
+          ./gradlew assembleDebug
+
+      - name: Rename APK to YourCalc.apk
+        run: |
+          mv app/build/outputs/apk/debug/app-debug.apk YourCalc.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YourCalc-debug
+          path: YourCalc.apk

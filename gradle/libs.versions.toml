@@ -1,0 +1,29 @@
+[versions]
+kotlin = "1.9.23"
+material = "1.11.0"
+core_ktx = "1.11.0"
+appcompat = "1.6.1"
+lifecycle = "2.6.2"
+activity = "1.7.2"
+fragment = "1.6.1"
+navigation = "2.7.6"
+junit = "4.13.2"
+espresso = "3.5.1"
+chaquopy = "9.1.0"
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+material-compose = { module = "com.google.android.material:material", version.ref = "material" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core_ktx" }
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+lifecycle-runtime-java = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "lifecycle" }
+activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activity" }
+fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
+junit = { module = "junit:junit", version.ref = "junit" }
+espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
+chaquopy = { module = "com.chaquopy:chaquopy", version.ref = "chaquopy" }
+
+[plugins]
+kotlin-android = { id = "com.android.application", flex = 1 }
+kotlin-android-extensions = { id = "org.jetbrains.kotlin.android", flex = 1 }
