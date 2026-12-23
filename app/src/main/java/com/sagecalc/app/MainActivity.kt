@@ -4,12 +4,16 @@ import android.os.Bundle
 import android.view.KeyboardOptions
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.Alignment
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.dp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
 
@@ -34,7 +38,7 @@ fun CalcUI() {
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.Top,
+        verticalArrangement = androidx.compose.Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ) {
         Text(
@@ -65,7 +69,7 @@ fun CalcUI() {
         numRows.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth().padding(4.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                horizontalArrangement = androidx.compose.foundtion.Arrangement.SpaceEvenly
             ) {
                 row.forEach { label ->
                     OutlinedButton(
@@ -80,24 +84,24 @@ fun CalcUI() {
 
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
+            horizontalArrangement = androidx.compose.foundtion.Arrangement.SpaceEvenly
         ) {
             buttons(listOf("sin", "cos", "tan", "^"))
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
+            horizontalArrangement = androidx.compose.foundtion.Arrangement.SpaceEvenly
         ) {
             buttons(listOf("√", "log", "ln", "π"))
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
+            horizontalArrangement = androidx.compose.foundtion.Arrangement.SpaceEvenly
         ) {
             buttons(listOf("e", "(", ")", "Ans"))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        androidx.compose.Spacer(modifier = Modifier.height(16.dp))
 
         if (history.isNotEmpty()) {
             Text(
@@ -110,7 +114,7 @@ fun CalcUI() {
                     text = entry,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     maxLines = 1
                 )
             }
