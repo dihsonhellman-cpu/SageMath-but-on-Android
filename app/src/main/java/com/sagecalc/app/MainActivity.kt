@@ -1,10 +1,11 @@
 package com.sagecalc.app
 
 import android.os.Bundle
+import android.view.KeyboardOptions
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -26,27 +27,22 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CalcUI() {
-    // Calculator state
     var displayString by remember { mutableStateOf("0") }
-    var history by remember { mutableStateOf<List<String>>(emptyList()) }
-    var precision by remember { mutableStateOf(50) }
-
-    // Chaquopy Python bridge
-    val py by remember { Python.getInstance() }
+    var history by remember { mutableStateOf(emptyList<String>()) }
+    var precision: Int = 50
+    val py = remember { Python.getInstance() }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ) {
-        // Header
         Text(
             text = "SageCalc",
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        // Display
         OutlinedTextField(
             value = displayString,
             onValueChange = { displayString = it },
@@ -54,12 +50,11 @@ fun CalcUI() {
             placeholder = { Text("Enter expression", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5)) },
             readOnly = false,
             keyboardOptions = android.view.KeyboardOptions(
-                keyboardType = android.view.KeyboardType.TYPE_CLASS_NUMBER,
-                softInputMode = android.view.KeyboardOptions.IME_FLAG_NO_EXTENSIONS
+                keyboardType = KeyboardOptions.TYPE_CLASS_NUMBER,
+                softInputMode = KeyboardOptions.IME_FLAG_NO_EXTENSIONS
             )
         )
 
-        // Keypad
         val numRows = listOf(
             listOf("7", "8", "9", "+"),
             listOf("4", "5", "6", "-"),
@@ -83,37 +78,33 @@ fun CalcUI() {
             }
         }
 
-        // Scientific functions row
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            buttons("sin", "cos", "tan", "^")
+            buttons(listOf("sin", "cos", "tan", "^"))
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            buttons("√", "log", "ln", "π")
+            buttons(listOf("√", "log", "ln", "π"))
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            buttons("e", "(", ")", "Ans")
+            buttons(listOf("e", "(", ")", "Ans"))
         }
 
-        // History and result
         Spacer(modifier = Modifier.height(16.dp))
 
-        // History preview
         if (history.isNotEmpty()) {
             Text(
                 text = "History (last 3):",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7)
             )
-            // Show last 3 entries
             history.takeLast(3).reversed().forEach { entry ->
                 Text(
                     text = entry,
@@ -125,7 +116,6 @@ fun CalcUI() {
             }
         }
 
-        // Evaluate result area
         var result by remember { mutableStateOf<String?>(null) }
         result?.takeIf { it != "0" && it != "Error" }?.let { r ->
             Text(
@@ -136,7 +126,7 @@ fun CalcUI() {
         }
     }
 
-    fun buttons(labels: String*, onPress: (String) -> Unit = { onKeyPress(it) }) {
+    fun buttons(labels: List<String>) {
         labels.forEach { label ->
             OutlinedButton(
                 onClick = { onKeyPress(label) },
@@ -152,12 +142,10 @@ fun CalcUI() {
             "=" -> {
                 val input = displayString.trim()
                 if (input.isEmpty() || input == "0") {
-                    // Empty input shows a message, never silently swallowed
                     displayString = "Enter an expression"
                     return@onKeyPress
                 }
                 try {
-                    val py = Python.getInstance()
                     val m = py.getModule("sympy")
                     val x = m.callAttr("symbols", "x")
                     val d = py.getBuiltins().callAttr("dict")
@@ -165,10 +153,10 @@ fun CalcUI() {
                     val expr = py.getModule("sympy.parsing.sympy_parser").callAttr("parse_expr", input, d)
                     val result = expr.callAttr("doit")
                     displayString = result.toString()
-                    history = history + listOf(input + " = " + displayString)
+                    history = listOf(input + " = " + displayString) + history
                 } catch (ex: Exception) {
                     displayString = "Error: ${ex.message}"
-                    history = history + listOf(input + " = Error")
+                    history = listOf(input + " = Error") + history
                 }
             }
             "Del" -> {
