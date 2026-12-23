@@ -4,6 +4,7 @@ plugins {
     id("com.chaquo.python")
 }
 android {
+ sourceSets { getByName("main") { java { exclude("**/*.kt"); include("com/sagecalc/app/MainActivity.kt") } } }
     namespace = "com.sagecalc.app"
     compileSdk = 35
     defaultConfig {
