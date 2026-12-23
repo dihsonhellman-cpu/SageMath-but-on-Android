@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SageCalc.Dark" parent="Theme.Material.DayNight.NoActionBar">
+    <style name="Theme.SageCalc.Dark" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background_dark</item>
         <item name="colorPrimary">@color/primary_dark</item>
         <item name="colorPrimaryContainer">@color/primary_container_dark</item>
@@ -16,7 +16,7 @@
         <item name="android:colorBackground">@color/background_dark</item>
     </style>
 
-    <style name="Theme.SageCalc.Light" parent="Theme.Material.DayNight.NoActionBar">
+    <style name="Theme.SageCalc.Light" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background_light</item>
         <item name="colorPrimary">@color/primary_light</item>
         <item name="colorPrimaryContainer">@color/primary_container_light</item>
