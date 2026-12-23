@@ -31,7 +31,7 @@ chaquopy {
         version = "3.11"
         pip {
             install("sympy")
-            install("mpmath")
+            install("mpmath==1.3.0")
         }
     }
 }

@@ -137,7 +137,7 @@ data class ExactValue(
     }
 
     fun divide(that: ExactValue): ExactValue {
-        if (that.fraction.isDefined && that.fraction.get.numerator != 0 && that.fraction.get.denominator != 0) {
+        if (that.fraction.isDefined && that.fraction.get.numerator != BigInteger.ZERO && that.fraction.get.denominator != BigInteger.ZERO) {
             if (this.fraction.isDefined) {
                 // Fraction ÷ Fraction
                 val num = this.fraction.get.numerator * that.fraction.get.denominator
@@ -151,7 +151,7 @@ data class ExactValue(
             }
         }
 
-        if (this.fraction.isDefined && this.fraction.get.numerator != 0) {
+        if (this.fraction.isDefined && this.fraction.get.numerator != BigInteger.ZERO) {
             val d = that.decimal.orElse(BigDecimal(1)).bigDecimal
             val result = this.fraction.get.decimal.divide(d, 50, RoundingMode.HALF_UP)
             return ExactValue(decimal = Option.some(result))
@@ -203,7 +203,7 @@ data class Fraction(
     val numerator: BigInteger,
     val denominator: BigInteger
 ) {
-    require(denominator != BigInteger.ZERO) { "Denominator cannot be zero" }
+    init { require(denominator != BigInteger.ZERO) { "Denominator cannot be zero" } }
 
     // Auto-reduce
     private val gcd = numerator.gcd(denominator)
@@ -232,32 +232,4 @@ data class Fraction(
         this.numerator * that.denominator,
         this.denominator * that.numerator
     )
-}
-
-/**
- * Option type for Kotlin (since we don't use Optional)
- */
-enum class Option {
-    some,
-    none
-}
-
-object Option {
-    fun some<T>(value: T): Option<T> = Option.some
-    fun none<T>: Option<T> = Option.none
-
-    fun get<T>(opt: Option<T>): T {
-        return when (opt) {
-            is Option.some -> value
-            is Option.none -> throw IllegalStateException("Option is none")
-        }
-    }
-
-    // Safe get with default
-    fun getOrElse<T>(opt: Option<T>, default: T): T {
-        return when (opt) {
-            is Option.some -> value
-            is Option.none -> default
-        }
-    }
 }
