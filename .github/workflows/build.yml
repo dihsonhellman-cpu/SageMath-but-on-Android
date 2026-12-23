@@ -19,9 +19,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.4'
+          gradle-version: '8.7'
       - name: Run Gradle wrapper
-        run: gradle wrapper --gradle-version 8.4
+        run: gradle wrapper --gradle-version 8.7
       - name: Build with Gradle
         run: ./gradlew assembleDebug --stacktrace
       - name: Rename APK to YourCalc.apk
