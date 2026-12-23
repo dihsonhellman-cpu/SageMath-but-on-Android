@@ -1,4 +1,7 @@
 package com.sagecalc.app.domain
+import java.math.BigDecimal
+import java.math.BigInteger
+import java.math.RoundingMode
 
 /**
  * Represents an exact mathematical value that can be:
@@ -27,7 +30,7 @@ data class ExactValue(
                     try {
                         val num = BigInteger(parts[0].trim())
                         val den = BigInteger(parts[1].trim())
-                        if (den != 0) {
+                        if (den != BigInteger.ZERO) {
                             return ExactValue(
                                 fraction = Option.some(Fraction(num, den)),
                                 symbolic = Option.none()
@@ -60,7 +63,7 @@ data class ExactValue(
         }
 
         fun fromDouble(d: Double, precision: Int): ExactValue {
-            val bigDecimal = BigDecimal(d).setScale(precision, BigDecimal.ROUND_HALF_UP)
+            val bigDecimal = BigDecimal(d).setScale(precision, RoundingMode.HALF_UP)
             return ExactValue(decimal = Option.some(bigDecimal))
         }
     }
@@ -80,13 +83,13 @@ data class ExactValue(
                        thatDecimal.value * this.fraction.get.denominator
             // Simplified - let's use BigDecimal for mixed fraction/decimal
             val result = this.fraction.get.decimal + that.decimal.orElse(BigDecimal(0))
-            return ExactValue(decimal = Option.some(result.toBigDecimal()))
+            return ExactValue(decimal = Option.some(result))
         }
 
         if (that.fraction.isDefined) {
             val thisDecimal = this.decimal.orElse(BigDecimal(0)).bigDecimal
             val result = that.fraction.get.decimal + this.decimal.orElse(BigDecimal(0))
-            return ExactValue(decimal = Option.some(result.toBigDecimal()))
+            return ExactValue(decimal = Option.some(result))
         }
 
         // Both are decimal or bigInt
@@ -143,20 +146,20 @@ data class ExactValue(
             } else {
                 // Decimal ÷ Fraction
                 val d = this.decimal.orElse(BigDecimal(0)).bigDecimal
-                val result = d.divide(that.fraction.get.decimal.orElse(BigDecimal(1)), 50, BigDecimal.ROUND_HALF_UP)
+                val result = d.divide(that.fraction.get.decimal.orElse(BigDecimal(1)), 50, RoundingMode.HALF_UP)
                 return ExactValue(decimal = Option.some(result))
             }
         }
 
         if (this.fraction.isDefined && this.fraction.get.numerator != 0) {
             val d = that.decimal.orElse(BigDecimal(1)).bigDecimal
-            val result = this.fraction.get.decimal.divide(d, 50, BigDecimal.ROUND_HALF_UP)
+            val result = this.fraction.get.decimal.divide(d, 50, RoundingMode.HALF_UP)
             return ExactValue(decimal = Option.some(result))
         }
 
         val d1 = this.decimal.orElse(BigDecimal(this.bigInt.orElse(BigInteger.ONE))).bigDecimal
         val d2 = that.decimal.orElse(BigDecimal(that.bigInt.orElse(BigInteger.ONE))).bigDecimal
-        val result = d1.divide(d2, 50, BigDecimal.ROUND_HALF_UP)
+        val result = d1.divide(d2, 50, RoundingMode.HALF_UP)
         return ExactValue(decimal = Option.some(result))
     }
 
@@ -186,7 +189,7 @@ data class ExactValue(
         return when {
             fraction.isDefined -> fraction.get.toString()
             bigInt.isDefined -> bigInt.get.toString()
-            decimal.isDefined -> decimal.get.setScale(precision, BigDecimal.ROUND_HALF_UP).toPlainString()
+            decimal.isDefined -> decimal.get.setScale(precision, RoundingMode.HALF_UP).toPlainString()
             symbolic.isDefined -> symbolic.get
             else -> "0"
         }
@@ -200,31 +203,32 @@ data class Fraction(
     val numerator: BigInteger,
     val denominator: BigInteger
 ) {
-    require(denominator != 0) { "Denominator cannot be zero" }
+    require(denominator != BigInteger.ZERO) { "Denominator cannot be zero" }
 
     // Auto-reduce
     private val gcd = numerator.gcd(denominator)
     val reducedNum: BigInteger = numerator / gcd
     val reducedDen: BigInteger = denominator / gcd
+    val decimal: BigDecimal get() = BigDecimal(numerator).divide(BigDecimal(denominator), 50, RoundingMode.HALF_UP)
 
-    override fun toString(): String = if (denominator == 1) numerator.toString() else "$numerator/$denominator"
+    override fun toString(): String = if (denominator == BigInteger.ONE) numerator.toString() else "$numerator/$denominator"
 
-    fun plus(that: Fraction): Fraction = Fraction(
+    operator fun plus(that: Fraction): Fraction = Fraction(
         this.numerator * that.denominator + that.numerator * this.denominator,
         this.denominator * that.denominator
     )
 
-    fun minus(that: Fraction): Fraction = Fraction(
+    operator fun minus(that: Fraction): Fraction = Fraction(
         this.numerator * that.denominator - that.numerator * this.denominator,
         this.denominator * that.denominator
     )
 
-    fun times(that: Fraction): Fraction = Fraction(
+    operator fun times(that: Fraction): Fraction = Fraction(
         this.numerator * that.numerator,
         this.denominator * that.denominator
     )
 
-    fun div(that: Fraction): Fraction = Fraction(
+    operator fun div(that: Fraction): Fraction = Fraction(
         this.numerator * that.denominator,
         this.denominator * that.numerator
     )

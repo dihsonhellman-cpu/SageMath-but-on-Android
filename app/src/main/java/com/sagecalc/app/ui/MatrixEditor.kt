@@ -1,4 +1,5 @@
 package com.sagecalc.app.ui
+import com.sagecalc.app.domain.Option
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

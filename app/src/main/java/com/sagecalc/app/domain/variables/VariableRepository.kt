@@ -1,4 +1,5 @@
 package com.sagecalc.app.domain.variables
+import com.sagecalc.app.domain.Option
 
 import com.sagecalc.app.domain.ExactValue
 
