@@ -1,0 +1,193 @@
+SHA=244b536f2a7d3a4edfe1d5397e90eb24474a0397
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:4:21 Unresolved reference: KeyboardOptions
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:7:25 Unresolved reference: Alignment
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:15:28 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:42:29 Unresolved reference: fillMaxSize
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:42:54 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:44:31 Unresolved reference: Alignment
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:55:33 Unresolved reference: fillMaxWidth
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:55:58 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:56:111 The floating-point literal does not conform to the expected type Float
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:58:44 Unresolved reference: KeyboardOptions
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:59:32 Unresolved reference: KeyboardOptions
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:60:33 Unresolved reference: KeyboardOptions
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:73:37 Unresolved reference: fillMaxWidth
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:73:62 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:78:37 Unresolved reference: onKeyPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:79:56 Unresolved reference: height
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:79:66 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:88:33 Unresolved reference: fillMaxWidth
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:88:58 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:91:13 Unresolved reference: buttons
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:94:33 Unresolved reference: fillMaxWidth
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:94:58 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:97:13 Unresolved reference: buttons
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:100:33 Unresolved reference: fillMaxWidth
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:100:58 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:103:13 Unresolved reference: buttons
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:106:9 Unresolved reference: Spacer
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:106:36 Unresolved reference: height
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:106:46 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:112:74 The floating-point literal does not conform to the expected type Float
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:118:78 The floating-point literal does not conform to the expected type Float
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:135:9 Functions which invoke @Composable functions must be marked with the @Composable annotation
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:137:13 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:138:29 Unresolved reference: onKeyPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:139:37 Unresolved reference: weight
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:139:58 Unresolved reference: dp
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/MainActivity.kt:169:85 No value passed for parameter 'n'
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:3:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:4:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:6:32 Unresolved reference: SageCellEngine
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:7:32 Unresolved reference: CalculationError
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:21:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:26:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:33:66 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:38:71 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:43:67 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:48:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:53:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/CasEngine.kt:59:13 'message' hides member of supertype 'Exception' and needs 'override' modifier
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:3:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:4:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:5:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:15:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:23:24 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:24:25 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:25:20 'when' expression must be exhaustive, add necessary 'else' branch
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:34:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:59:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:63:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:67:71 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:71:67 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:75:66 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/OfflineSympyEngine.kt:79:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:22:12 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:3:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:4:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:16:38 Type mismatch: inferred type is `<no name provided>` but Context was expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:16:89 Unresolved reference: Listener
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:17:13 'onCreate' overrides nothing
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:20:13 'onStop' overrides nothing
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:27:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:28:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:35:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:38:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:39:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:40:22 Expression 'pyCode.callAttr("simplify")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:41:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:44:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:45:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:46:22 Expression 'pyCode.callAttr("factor")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:47:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:50:71 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:51:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:52:22 Expression 'pyCode.callAttr("diff")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:53:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:56:67 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:57:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:58:22 Expression 'pyCode.callAttr("integrate")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:59:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:62:66 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:66:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:67:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:68:22 Expression 'pyCode.callAttr("expand")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:69:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:3:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:4:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:24:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:25:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:26:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:27:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:28:47 Unresolved reference: pi
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:29:46 Unresolved reference: E
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:30:46 Unresolved reference: I
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:31:49 Unresolved reference: sqrt
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:38:66 Unresolved reference: value
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:43:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:52:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:55:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:57:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:63:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:69:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:75:71 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:81:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:87:67 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:93:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:99:66 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:103:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:109:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:13:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:67:24 Unresolved reference: TextOverflow
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:83:43 Type mismatch: inferred type is Arrangement.Horizontal but Arrangement.Vertical was expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:90:40 Unresolved reference: TextOverflow
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:95:86 The floating-point literal does not conform to the expected type Float
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:120:37 Unresolved reference: onKeyPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:145:33 Unresolved reference: onOpPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:166:33 Unresolved reference: onOpPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:189:29 Unresolved reference: onEvaluate
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:209:81 No value passed for parameter 'n'
+* What went wrong:
+BUILD FAILED in 34s
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:67:22 Function invocation 'py()' expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:68:22 Expression 'pyCode.callAttr("expand")' of type 'PyObject!' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SageEngine.kt:69:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:3:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:4:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:24:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:25:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:26:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:27:40 Type inference failed. The value of the type parameter K should be mentioned in input types (argument types, receiver type or expected type). Try to specify it explicitly.
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:28:47 Unresolved reference: pi
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:29:46 Unresolved reference: E
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:30:46 Unresolved reference: I
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:31:49 Unresolved reference: sqrt
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:38:66 Unresolved reference: value
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:43:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:52:16 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:55:48 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:57:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:63:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:69:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:75:71 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:81:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:87:67 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:93:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:99:66 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:103:46 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/engine/SymPyEngine.kt:109:20 Unresolved reference: ExactValue
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:13:25 Unresolved reference: domain
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:67:24 Unresolved reference: TextOverflow
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:83:43 Type mismatch: inferred type is Arrangement.Horizontal but Arrangement.Vertical was expected
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:90:40 Unresolved reference: TextOverflow
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:95:86 The floating-point literal does not conform to the expected type Float
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:120:37 Unresolved reference: onKeyPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:145:33 Unresolved reference: onOpPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:166:33 Unresolved reference: onOpPress
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:189:29 Unresolved reference: onEvaluate
+e: file:///home/runner/work/SageMath-but-on-Android/SageMath-but-on-Android/app/src/main/java/com/sagecalc/app/ui/CalculatorCompose.kt:209:81 No value passed for parameter 'n'
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798059433689.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.7/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 34s
+39 actionable tasks: 39 executed
+192 errors.txt
