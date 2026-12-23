@@ -29,4 +29,4 @@
         <item name="colorError">@color/error_light</item>
         <item name="colorErrorContainer">@color/error_container_light</item>
         <item name="colorOnError">@color/on_error_light</item>
-    </style>
+    </style></resources>
