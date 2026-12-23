@@ -1,7 +1,6 @@
 package com.sagecalc.app.engine
 
 import com.sagecalc.app.domain.ExactValue
-import org.charmodule.PythonModule
 
 /**
  * Offline CAS engine using SymPy via Chaquopy Python embedding.

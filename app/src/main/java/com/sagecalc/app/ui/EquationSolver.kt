@@ -77,7 +77,6 @@ fun EquationSolverScreen(
                     onValueChange = { equation = it },
                     placeholder = { Text("Enter equation, e.g. x^2 - 4 = 0") },
                     modifier = Modifier.fillMaxWidth().height(80.dp),
-                    keyboardType = androidx.compose.ui.input.key.keyboardType_TEXT
                 )
 
                 // Variable selector

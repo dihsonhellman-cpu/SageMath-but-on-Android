@@ -134,7 +134,6 @@ fun MatrixEditorScreen(
                                     modifier = Modifier
                                         .width(cellWidth)
                                         .height(cellHeight),
-                                    keyboardType = androidx.compose.ui.input.key.keyboardType_DECIMAL
                                 )
                             }
                         }

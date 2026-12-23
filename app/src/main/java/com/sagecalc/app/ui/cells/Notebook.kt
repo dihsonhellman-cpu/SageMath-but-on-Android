@@ -16,16 +16,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Disposal
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.runningOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.NavigationDestination
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.keyEvent
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.length
 import com.sagecalc.app.domain.ExactValue
 import com.sagecalc.app.domain.variables.VariableRepository
 import com.sagecalc.app.engine.CasEngine

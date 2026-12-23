@@ -20,18 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.editTextEngine
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.keyEvent
-import androidx.compose.ui.input.key.keyboardActions
-import androidx.compose.ui.input.key.keyboardActions
-import androidx.compose.ui.input.key.keyboardType
-import androidx.compose.ui.input.keyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.length
 import com.sagecalc.app.domain.ExactValue
 import com.sagecalc.app.domain.variables.VariableRepository
 import com.sagecalc.app.engine.CasEngine
@@ -148,7 +141,6 @@ fun NotebookCell(
                 value = input,
                 onValueChange = { input = it },
                 modifier = Modifier.fillMaxWidth().padding(4.dp, 4.dp, 4.dp, 8.dp),
-                keyboardType = keyboardTypeForMode(),
                 singleLine = false,
                 softKeyboardMode = TextFieldDefaults.SoftKeyboardMode.Unspecified,
                 placeholder = {
@@ -167,7 +159,6 @@ fun NotebookCell(
                     }
                 },
                 maxLines = 3,
-                keyboardActions = KeyboardActions(onDone = {
                     // Run on Ctrl+Enter or just Enter
                     onRun(input)
                 })
@@ -242,8 +233,6 @@ fun NotebookCell(
     /**
      * Determine keyboard type based on input mode
      */
-    private fun keyboardTypeForMode(): keyboardType {
         // For CAS mode, return text; for numeric, return number
-        return keyboardType
     }
 }

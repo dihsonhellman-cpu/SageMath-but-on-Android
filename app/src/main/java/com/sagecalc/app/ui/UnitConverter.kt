@@ -12,13 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Inductor
-import androidx.compose.ui.unit.Length
-import androidx.compose.ui.unit.Mass
-import androidx.compose.ui.unit.Time
-import androidx.compose.ui.unit.Temperature
-import androidx.compose.ui.unit.Data
-import androidx.compose.ui.unit.Angle
 import com.sagecalc.app.domain.ExactValue
 
 /**
@@ -255,7 +248,6 @@ fun UnitConverterScreen(
                         onValueChange = { inputValue = ExactValue.fromString(it) },
                         modifier = Modifier.weight(1f),
                         placeholder = { Text("value") },
-                        keyboardType = keyboardTypeForCategory(selectedCategory)
                     )
 
                     // From unit dropdown simplified
@@ -337,11 +329,7 @@ fun UnitConverterScreen(
     /**
      * Get keyboard type based on category
      */
-    private fun keyboardTypeForCategory(category: String): androidx.compose.ui.input.key.keyboardType {
         return when (category) {
-            "Temperature" -> androidx.compose.ui.input.key.keyboardType_NUMBER
-            "Data" -> androidx.compose.ui.input.key.keyboardType_NUMBER
-            else -> androidx.compose.ui.input.key.keyboardType_DECIMAL
         }
     }
 }

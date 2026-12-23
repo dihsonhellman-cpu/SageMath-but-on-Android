@@ -151,7 +151,6 @@ fun SettingsScreen(
                     androidx.compose.material3.TextField(
                         value = timeout.value.toString(),
                         onValueChange = { timeout = it.toInt() },
-                        keyboardType = androidx.compose.ui.input.key.keyboardType_NUMBER,
                         modifier = Modifier.width(80.dp)
                     )
                 }
@@ -165,7 +164,6 @@ fun SettingsScreen(
                     androidx.compose.material3.TextField(
                         value = historyLimit.value.toString(),
                         onValueChange = { historyLimit = it.toInt() },
-                        keyboardType = androidx.compose.ui.input.key.keyboardType_NUMBER,
                         modifier = Modifier.width(80.dp)
                     )
                 }

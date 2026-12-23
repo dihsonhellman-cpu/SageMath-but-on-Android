@@ -92,7 +92,6 @@ fun OnboardingScreen(
                         onValueChange = {},
                         placeholder = { Text("expression") },
                         modifier = Modifier.fillMaxWidth().height(80.dp),
-                        keyboardType = androidx.compose.ui.input.key.keyboardType_TEXT,
                         readOnly = true
                     )
                     Spacer(Modifier.height(8.dp))
