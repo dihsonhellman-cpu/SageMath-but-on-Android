@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +32,7 @@ fun HistoryTape(
         if (history.isEmpty()) {
             Text(
                 text = "No calculations yet",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha: 0.5),
                 modifier = Modifier.padding(32.dp)
             )
@@ -41,7 +40,7 @@ fun HistoryTape(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.surface,
-                elevation = 1.dp
+                shadowElevation = 1.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -53,7 +52,7 @@ fun HistoryTape(
                         Surface(
                             modifier = Modifier.fillMaxWidth().height(44.dp).padding(4.dp),
                             color = MaterialTheme.colorScheme.surface,
-                            elevation = 0.dp
+                            shadowElevation = 0.dp
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -62,9 +61,9 @@ fun HistoryTape(
                                 // Entry text (truncated if too long)
                                 Text(
                                     text = truncateEntry(entry),
-                                    style = MaterialTheme.typography.body1,
+                                    style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
-                                    overflow = androidx.compose.ui.unit.Overflow.Ellipsis,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                     maxLines = 1
                                 )
 
@@ -99,10 +98,10 @@ fun HistoryTape(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(onClick = { onExport }) {
-                    Text("Export", style = MaterialTheme.typography.body1)
+                    Text("Export", style = MaterialTheme.typography.bodyLarge)
                 }
                 Button(onClick = {}, modifier = Modifier.size(32.dp)) {
-                    Text("Clear", style = MaterialTheme.typography.body1)
+                    Text("Clear", style = MaterialTheme.typography.bodyLarge)
                         .color(MaterialTheme.colorScheme.error)
                 }
             }

@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +30,7 @@ fun TwoDPlot(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface),
-        elevation = 1.dp
+        shadowElevation = 1.dp
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -45,14 +44,14 @@ fun TwoDPlot(
             ) {
                 Text(
                     text = "2D Plot: y = f(x)",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.weight(1f))
                 // Toggle button for auto/ranges
                 Text(
                     text = "R: $xRange × $yRange",
-                    style = MaterialTheme.typography.body1,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
                 )
             }
@@ -70,7 +69,7 @@ fun TwoDPlot(
                     "• Roots/intersections marked\n" +
                     "• Extrema (max/min) highlighted\n" +
                     "• Export as PNG",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7),
                 modifier = Modifier.padding(16.dp)
             )
@@ -96,7 +95,7 @@ fun ThreeDPlot(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface),
-        elevation = 1.dp
+        shadowElevation = 1.dp
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -109,13 +108,13 @@ fun ThreeDPlot(
             ) {
                 Text(
                     text = "3D Surface Plot: z = f(x,y)",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     text = "R: $xRange × $yRange",
-                    style = MaterialTheme.typography.body1,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
                 )
             }
@@ -130,7 +129,7 @@ fun ThreeDPlot(
                     "• Zoom pinch\n" +
                     "• Surface shading\n" +
                     "• Export as PNG",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7),
                 modifier = Modifier.padding(16.dp)
             )
@@ -161,7 +160,7 @@ fun PlotControls(
         ) {
             Text(
                 text = "X:",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
             )
         }
@@ -176,7 +175,7 @@ fun PlotControls(
             // Range input - simplified
             Text(
                 text = "auto", // Would be editable field
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -191,7 +190,7 @@ fun PlotControls(
         ) {
             Text(
                 text = "Y:",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
             )
         }
@@ -205,7 +204,7 @@ fun PlotControls(
         ) {
             Text(
                 text = "auto",
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }

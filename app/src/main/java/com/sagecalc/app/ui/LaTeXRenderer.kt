@@ -169,7 +169,7 @@ fun LaTeXOutput(
                 text = latexOutput,
                 modifier = Modifier.fillMaxWidth().height(60.dp),
                 // Would be WebView content here
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         } else if (fallbackToPlainText) {
@@ -177,7 +177,7 @@ fun LaTeXOutput(
             Text(
                 text = formatForDisplay(value),
                 modifier = Modifier.fillMaxWidth().height(60.dp),
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -264,7 +264,7 @@ fun PlotView(
             },
             modifier = Modifier.align(Alignment.Center),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
-            style = MaterialTheme.typography.body1
+            style = MaterialTheme.typography.bodyLarge
         )
     }
 
@@ -319,7 +319,7 @@ fun GraphControls(
             modifier = Modifier.size(48.dp)
         ) {
             Icon(
-                imageVector = androidx.compose.material3.icons.filled.Download,
+                imageVector = androidx.compose.material.icons.filled.Download,
                 contentDescription = "Export graph"
             )
         }

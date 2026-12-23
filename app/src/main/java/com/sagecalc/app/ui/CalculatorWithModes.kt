@@ -1,12 +1,11 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignTop
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarBadge
-import androidx.compose.material3.NavigationBarIcon
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -87,58 +86,23 @@ fun CalculatorWithModes(
     NavigationBar {
         Row(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.Start
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             // Calculator mode
-            NavigationBarIcon(
-                selected = selectedMode == "calculator",
-                onClick = { selectedMode = "calculator" },
-                imageVector = androidx.compose.material3.icons.filled.Calculator,
-                contentDescription = "Calculator"
-            )
+            NavigationBarItem(selected=selectedMode == "calculator", onClick={ selectedMode = "calculator" }, icon={ Icon(androidx.compose.material.icons.filled.Calculate, contentDescription="Calculator") })
             // CAS Notebook mode
-            NavigationBarIcon(
-                selected = selectedMode == "notebook",
-                onClick = { selectedMode = "notebook" },
-                imageVector = androidx.compose.material3.icons.folder,
-                contentDescription = "CAS Notebook"
-            )
+            NavigationBarItem(selected=selectedMode == "notebook", onClick={ selectedMode = "notebook" }, icon={ Icon(androidx.compose.material.icons.filled.Folder, contentDescription="CAS Notebook") })
             // Graphing mode (spacer/wider)
-            NavigationBarIcon(
-                selected = selectedMode == "graphing",
-                onClick = { selectedMode = "graphing" },
-                imageVector = androidx.compose.material3.icons.filled.TrendingUp,
-                contentDescription = "Graphing"
-            )
+            NavigationBarItem(selected=selectedMode == "graphing", onClick={ selectedMode = "graphing" }, icon={ Icon(androidx.compose.material.icons.filled.ShowChart, contentDescription="Graphing") })
             // Matrix mode
-            NavigationBarIcon(
-                selected = selectedMode == "matrix",
-                onClick = { selectedMode = "matrix" },
-                imageVector = androidx.compose.material3.icons.filled.GridOn,
-                contentDescription = "Matrix"
-            )
+            NavigationBarItem(selected=selectedMode == "matrix", onClick={ selectedMode = "matrix" }, icon={ Icon(androidx.compose.material.icons.filled.GridOn, contentDescription="Matrix") })
             // Statistics mode
-            NavigationBarIcon(
-                selected = selectedMode == "statistics",
-                onClick = { selectedMode = "statistics" },
-                imageVector = androidx.compose.material3.icons.filled.Clipboard,
-                contentDescription = "Statistics"
-            )
+            NavigationBarItem(selected=selectedMode == "statistics", onClick={ selectedMode = "statistics" }, icon={ Icon(androidx.compose.material.icons.filled.BarChart, contentDescription="Statistics") })
             // Units mode
-            NavigationBarIcon(
-                selected = selectedMode == "units",
-                onClick = { selectedMode = "units" },
-                imageVector = androidx.compose.material3.icons.funed.ToggleOff, // using generic
-                contentDescription = "Units"
-            )
+            NavigationBarItem(selected=selectedMode == "units", onClick={ selectedMode = "units" }, icon={ Icon(androidx.compose.material.icons.filled.SwapHoriz, contentDescription="Units") })
             // Solver mode
-            NavigationBarIcon(
-                selected = selectedMode == "solver",
-                onClick = { selectedMode = "solver" },
-                imageVector = androidx.compose.material3.icons.filled.Function,
-                contentDescription = "Solver"
-            )
+            NavigationBarItem(selected=selectedMode == "solver", onClick={ selectedMode = "solver" }, icon={ Icon(androidx.compose.material.icons.filled.SwapHoriz, contentDescription="Solver") })
         }
     }
 }

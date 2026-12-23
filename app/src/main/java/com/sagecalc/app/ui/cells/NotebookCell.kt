@@ -1,18 +1,15 @@
 package com.sagecalc.app.ui.cells
 
-import androidx.compose.foundation.Button
-import androidx.compose.foundation.layout.Arrangement.AlignStart
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberClickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextArea
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -23,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.keyEvent
 import androidx.compose.ui.unit.dp
 import com.sagecalc.app.domain.ExactValue
 import com.sagecalc.app.domain.variables.VariableRepository
@@ -78,7 +74,7 @@ fun NotebookCell(
         Surface(
             modifier = Modifier.fillMaxWidth().height(44.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -87,7 +83,7 @@ fun NotebookCell(
             ) {
                 Text(
                     text = "C$cellIndex",
-                    style = MaterialTheme.typography.body1,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6),
                 )
 
@@ -113,7 +109,7 @@ fun NotebookCell(
                             Text(text = "⏳", color = MaterialTheme.colorScheme.primary)
                         } else {
                             Icon(
-                                imageVector = androidx.compose.material3.icons.filled.PlayArrow,
+                                imageVector = androidx.compose.material.icons.filled.PlayArrow,
                                 contentDescription = "Run cell"
                             )
                         }
@@ -133,7 +129,7 @@ fun NotebookCell(
             Text(
                 text = output ?: "No output",
                 modifier = Modifier.fillMaxWidth().padding(4.dp, 8.dp),
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         } else {
@@ -147,13 +143,13 @@ fun NotebookCell(
                     if (cellIndex == 0) {
                         Text(
                             text = "Enter Sage/SymPy expression\ne.g., integrate(sin(x), x), factor(x^2-1)",
-                            style = MaterialTheme.typography.body1,
+                            style = MaterialTheme.typography.bodyLarge,
                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4)
                         )
                     } else {
                         Text(
                             text = "Cell $cellIndex • Variables available: $variableHints",
-                            style = MaterialTheme.typography.body1,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha: 0.5)
                         )
                     }
@@ -170,7 +166,7 @@ fun NotebookCell(
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(4.dp, 4.dp).height(80.dp),
                 color = MaterialTheme.colorScheme.surface,
-                elevation = 1.dp
+                shadowElevation = 1.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -185,7 +181,7 @@ fun NotebookCell(
                         Text(
                             text = output,
                             modifier = Modifier.padding(4.dp),
-                            style = MaterialTheme.typography.body1,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                     } else {
@@ -193,7 +189,7 @@ fun NotebookCell(
                         Text(
                             text = formatOutput(output),
                             modifier = Modifier.padding(4.dp),
-                            style = MaterialTheme.typography.body1,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
@@ -206,7 +202,7 @@ fun NotebookCell(
                         ) {
                             Text(
                                 text = "Copy",
-                                style = MaterialTheme.typography.caption,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
                             )
                         }

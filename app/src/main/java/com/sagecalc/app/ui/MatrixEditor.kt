@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,9 +34,9 @@ fun MatrixEditorScreen(
 
     fun initMatrix() {
         val m = mutableListOf<List<ExactValue>>()
-        repeat(rows.value) { i ->
+        repeat(rows) { i ->
             val row = mutableListOf<ExactValue>()
-            repeat(cols.value) { j ->
+            repeat(cols) { j ->
                 row.add(ExactValue.Zero)
             }
             m.add(row)
@@ -58,7 +57,7 @@ fun MatrixEditorScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().height(56.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -66,24 +65,24 @@ fun MatrixEditorScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Matrix Editor ${rows.value}×${cols.value}",
-                    style = MaterialTheme.typography.h6,
+                    text = "Matrix Editor ${rows}×${cols}",
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Button(onClick = { rows = max(1, rows.value - 1) }) {
+                Button(onClick = { rows = max(1, rows - 1) }) {
                     Text("−")
                 }
                 Button(onClick = { rows += 1 }) {
                     Text("+")
                 }
-                Button(onClick = { cols = max(1, cols.value - 1) }) {
+                Button(onClick = { cols = max(1, cols - 1) }) {
                     Text("−")
                 }
                 Button(onClick = { cols += 1 }) {
                     Text("+")
                 }
                 Button(onClick = { showOperations = true }) {
-                    Text("Ops", style = MaterialTheme.typography.body1)
+                    Text("Ops", style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }
@@ -93,7 +92,7 @@ fun MatrixEditorScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(8.dp),
                 color = MaterialTheme.colorScheme.surface,
-                elevation = 1.dp
+                shadowElevation = 1.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -105,22 +104,22 @@ fun MatrixEditorScreen(
                         modifier = Modifier.fillMaxWidth().padding(4.dp, 4.dp, 4.dp, 0.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("      ", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
-                        repeat(cols.value) { j ->
-                            Text("${j + 1}", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                        Text("      ", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                        repeat(cols) { j ->
+                            Text("${j + 1}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
                         }
                     }
 
                     // Matrix cells
-                    repeat(rows.value) { i ->
+                    repeat(rows) { i ->
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // Column header
-                            Text("${i + 1}", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                            Text("${i + 1}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
 
-                            repeat(cols.value) { j ->
+                            repeat(cols) { j ->
                                 TextField(
                                     value = matrixInput[i][j].toString(),
                                     onValueChange = {
@@ -147,14 +146,14 @@ fun MatrixEditorScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(8.dp),
                 color = MaterialTheme.colorScheme.surface,
-                elevation = 1.dp
+                shadowElevation = 1.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.Start,
                     horizontalAlignment = Alignment.Start
                 ) {
-                    Text("Select operation:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Select operation:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(4.dp),
                         horizontalArrangement = Arrangement.SpaceEvenly
@@ -166,10 +165,10 @@ fun MatrixEditorScreen(
                         Button(onClick = { operation = some("/rank") }) { Text("rank") }
                     }
                     Button(onClick = { /* compute operation */ }) {
-                        Text("Compute", style = MaterialTheme.typography.button)
+                        Text("Compute", style = MaterialTheme.typography.labelLarge)
                     }
                     Button(onClick = { showOperations = false }) {
-                        Text("Cancel", style = MaterialTheme.typography.body1)
+                        Text("Cancel", style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             }

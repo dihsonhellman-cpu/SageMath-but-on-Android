@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,7 +39,7 @@ fun SettingsScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().height(56.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -49,11 +48,11 @@ fun SettingsScreen(
             ) {
                 Text(
                     text = "Settings",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Button(onClick = { onBack }) {
-                    Text("Done", style = MaterialTheme.typography.body1)
+                Button(onClick = { onBack() }) {
+                    Text("Done", style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }
@@ -62,7 +61,7 @@ fun SettingsScreen(
         Surface(
             modifier = Modifier.fillMaxSize().padding(8.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -72,11 +71,11 @@ fun SettingsScreen(
                 // Engine mode
                 settingRow(
                     label = "CAS Engine",
-                    subtitle = engineMode.value,
+                    subtitle = engineMode,
                     onClick = {},
                     trailing = {
                         androidx.compose.material3.Switch(
-                            checked = engineMode.value == "sagecell",
+                            checked = engineMode == "sagecell",
                             onCheckedChanged = { engineMode = if (it) "sagecell" else "offline" }
                         )
                     }
@@ -85,10 +84,10 @@ fun SettingsScreen(
                 // Precision
                 settingRow(
                     label = "Precision (digits)",
-                    subtitle = "${precision.value}",
+                    subtitle = "${precision}",
                     onClick = { /* open picker */ },
                     trailing = {
-                        Text("${precision.value}", style = MaterialTheme.typography.body1)
+                        Text("${precision}", style = MaterialTheme.typography.bodyLarge)
                     }
                 )
 
@@ -97,7 +96,7 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Angle mode:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
+                    Text("Angle mode:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.Center,
@@ -106,13 +105,13 @@ fun SettingsScreen(
                         // Radio buttons for angle mode
                         val angleModes = listOf("rad" to "Radians", "deg" to "Degrees", "grad" to "Gradians")
                         angleModes.forEach { (code, label) ->
-                            androidx.compose.material3.RadioGroup {
-                                angleMode.value == code let {
+                            Row {
+                                if (angleMode == code) {
                                     RadioButton(checked = true, onClick = { angleMode = code })
                                 }
                                 RadioButton(checked = false, onClick = { angleMode = code })
                             }.let {
-                                Text(label, style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
+                                Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     }
@@ -123,9 +122,9 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Haptic feedback:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
+                    Text("Haptic feedback:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
                     androidx.compose.material3.Switch(
-                        checked = hapticFeedback.value,
+                        checked = hapticFeedback,
                         onCheckedChanged = { hapticFeedback = it }
                     )
                 }
@@ -135,9 +134,9 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Dark theme:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
+                    Text("Dark theme:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
                     androidx.compose.material3.Switch(
-                        checked = darkTheme.value,
+                        checked = darkTheme,
                         onCheckedChanged = { darkTheme = it }
                     )
                 }
@@ -147,9 +146,9 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("CAS timeout (s):", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
+                    Text("CAS timeout (s):", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
                     androidx.compose.material3.TextField(
-                        value = timeout.value.toString(),
+                        value = timeout.toString(),
                         onValueChange = { timeout = it.toInt() },
                         modifier = Modifier.width(80.dp)
                     )
@@ -160,9 +159,9 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("History limit:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
+                    Text("History limit:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7))
                     androidx.compose.material3.TextField(
-                        value = historyLimit.value.toString(),
+                        value = historyLimit.toString(),
                         onValueChange = { historyLimit = it.toInt() },
                         modifier = Modifier.width(80.dp)
                     )
@@ -172,19 +171,19 @@ fun SettingsScreen(
                 Surface(
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                     color = MaterialTheme.colorScheme.surface,
-                    elevation = 1.dp
+                    shadowElevation = 1.dp
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.Start,
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text("About SageCalc", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
-                        Text("Version 1.0", style = MaterialTheme.typography.body2, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
-                        Text("Hybrid CAS: Offline SymPy + Online SageCell", style = MaterialTheme.typography.body2, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
-                        Text("No ads, no tracking, no account", style = MaterialTheme.typography.body2, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                        Text("About SageCalc", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Version 1.0", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                        Text("Hybrid CAS: Offline SymPy + Online SageCell", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                        Text("No ads, no tracking, no account", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
                     }
-                    Button(onClick = { onBack }) {
+                    Button(onClick = { onBack() }) {
                         Text("Close")
                             .modifier(Modifier.padding(16.dp))
                     }
@@ -201,7 +200,7 @@ fun SettingsScreen(
         label: String,
         subtitle: String,
         onClick: () -> Unit,
-        trailing: androidx.compose.ui.Composable
+        trailing: @Composable () -> Unit
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
@@ -209,17 +208,17 @@ fun SettingsScreen(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.87),
                 modifier = Modifier.weight(1f)
             )
             trailing
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
             )
-            Icon(icon = androidx.compose.material3.icons.filled.ArrowForward, contentDescription = "More")
+            Icon(icon = androidx.compose.material.icons.filled.ArrowForward, contentDescription = "More")
                 .onClick(onClick)
         }
     }

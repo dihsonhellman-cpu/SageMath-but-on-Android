@@ -1,10 +1,8 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignCenter
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.router.navigate
 import androidx.compose.material3.Button
-import androidx.compose.material3.Image
+import androidx.compose.foundation.Image
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,13 +26,13 @@ fun OnboardingScreen(
 
     val examples = listOf(
         // Step 1: Factor x^2 - 1
-        ("factor(x^2 - 1)", "Factor a polynomial",
+        Triple("factor(x^2 - 1)", "Factor a polynomial",
          "This uses Sage-like syntax with SymPy offline.\nResult: (x - 1)(x + 1)"),
         // Step 2: integrate(sin(x), x)
-        ("integrate(sin(x), x)", "Compute an integral",
+        Triple("integrate(sin(x), x)", "Compute an integral",
          "Uses offline CAS (SymPy) or SageCell online.\nResult: -cos(x)"),
         // Step 3: Matrix eigenvalue example
-        ("A = matrix([[1,2],[3,4]]); A.eigenvalues()", "Matrix eigenvalues",
+        Triple("A = matrix([[1,2],[3,4]]); A.eigenvalues()", "Matrix eigenvalues",
          "2x2 matrix eigenvalue computation.\nUses Chaquopy embedded Python + SymPy.")
     )
 
@@ -43,7 +41,7 @@ fun OnboardingScreen(
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().height(MaxSize.Intrinsic),
+            modifier = Modifier.fillMaxWidth().wrapContentHeight(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -52,9 +50,9 @@ fun OnboardingScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Step ${step.value} of ${examples.size}", style = MaterialTheme.typography.body1)
+                Text("Step ${step} of ${examples.size}", style = MaterialTheme.typography.bodyLarge)
                 Spacer(Modifier.weight(1f))
-                if (step.value < examples.size) {
+                if (step < examples.size) {
                     Button(onClick = { step++ }) {
                         Text("Next")
                     }
@@ -72,7 +70,7 @@ fun OnboardingScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth().height(400.dp),
                 color = MaterialTheme.colorScheme.surface,
-                elevation = 2.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -80,7 +78,7 @@ fun OnboardingScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "${step.value}. ${examples[step.value - 1].1}",
+                        text = "${step}. ${examples[step - 1].second}",
                         style = MaterialTheme.typography.headline6,
                         textAlignment = Alignment.Center,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -88,7 +86,7 @@ fun OnboardingScreen(
                     Spacer(Modifier.height(8.dp))
                     // Code example
                     TextField(
-                        value = examples[step.value - 1].0,
+                        value = examples[step - 1].first,
                         onValueChange = {},
                         placeholder = { Text("expression") },
                         modifier = Modifier.fillMaxWidth().height(80.dp),
@@ -97,18 +95,18 @@ fun OnboardingScreen(
                     Spacer(Modifier.height(8.dp))
                     // Description
                     Text(
-                        text = examples[step.value - 1].2,
-                        style = MaterialTheme.typography.body1,
+                        text = examples[step - 1].third,
+                        style = MaterialTheme.typography.bodyLarge,
                         textAlignment = Alignment.Center,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha: 0.6),
                         maxLines = 3,
-                        overflow = androidx.compose.ui.unit.Overflow.Ellipsis
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
             }
 
             // Navigation hints
-            if (step.value < examples.size) {
+            if (step < examples.size) {
                 Surface(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -117,7 +115,7 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = "Swipe up for more • Tap to try in calculator",
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha: 0.5)
                     )
                 }

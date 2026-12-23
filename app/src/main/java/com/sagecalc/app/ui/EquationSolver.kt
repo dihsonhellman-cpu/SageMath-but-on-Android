@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,7 +41,7 @@ fun EquationSolverScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().height(56.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -51,11 +50,11 @@ fun EquationSolverScreen(
             ) {
                 Text(
                     text = "Equation Solver",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Button(onClick = {}) {
-                    Text("?", style = MaterialTheme.typography.body1)
+                    Text("?", style = MaterialTheme.typography.bodyLarge)
                         .contentDescription = "Help"
                 }
             }
@@ -65,7 +64,7 @@ fun EquationSolverScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().padding(8.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -84,7 +83,7 @@ fun EquationSolverScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Solve for:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
+                    Text("Solve for:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
                     Box(
                         modifier = Modifier.width(100.dp).height(40.dp),
                         contentAlignment = Alignment.CenterStart
@@ -105,14 +104,14 @@ fun EquationSolverScreen(
                         }
                     }
                 ) {
-                    Text("Solve", style = MaterialTheme.typography.button)
+                    Text("Solve", style = MaterialTheme.typography.labelLarge)
                 }
 
                 // Error display
                 if (error != null) {
                     Text(
                         text = error,
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(4.dp)
                     )
@@ -120,7 +119,7 @@ fun EquationSolverScreen(
 
                 // Results
                 if (solutions.isNotEmpty()) {
-                    Text("Solutions:", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Solutions:", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.Start,
@@ -130,11 +129,11 @@ fun EquationSolverScreen(
                             Surface(
                                 modifier = Modifier.fillMaxWidth().padding(4.dp),
                                 color = MaterialTheme.colorScheme.surface,
-                                elevation = 0.dp
+                                shadowElevation = 0.dp
                             ) {
                                 Text(
                                     text = "x = $sol",
-                                    style = MaterialTheme.typography.body1,
+                                    style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(4.dp)
                                 )
@@ -154,7 +153,7 @@ fun EquationSolverScreen(
                     ) {
                         Text(
                             text = if (showSteps) "Hide steps" else "Show steps",
-                            style = MaterialTheme.typography.body1
+                            style = MaterialTheme.typography.bodyLarge
                         )
                     }
                 }

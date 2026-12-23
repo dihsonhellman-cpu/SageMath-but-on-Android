@@ -1,13 +1,9 @@
 package com.sagecalc.app.ui.cells
 
-import androidx.compose.foundation.addClickListener
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.rememberClickable
-import androidx.compose.material3.ArrowBackIosIcon
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.keyEvent
 import androidx.compose.ui.unit.dp
 import com.sagecalc.app.domain.ExactValue
 import com.sagecalc.app.domain.variables.VariableRepository
@@ -65,7 +60,7 @@ fun Notebook(
         Surface(
             modifier = Modifier.fillMaxWidth().height(kToolbarHeight),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 2.dp
+            shadowElevation = 2.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -74,7 +69,7 @@ fun Notebook(
             ) {
                 Text(
                     text = "SageCalc Notebook",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -84,7 +79,7 @@ fun Notebook(
                     modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
-                        imageVector = androidx.compose.material3.icons.filled.Plus,
+                        imageVector = androidx.compose.material.icons.filled.Add,
                         contentDescription = "Add new cell"
                     )
                 }
@@ -105,14 +100,14 @@ fun Notebook(
                 .align(Alignment.Start)
                 .padding(8.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Button(
                 onClick = { showVariablePanel = true },
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(
-                    imageVector = androidx.compose.material3.icons.folder,
+                    imageVector = androidx.compose.material.icons.filled.Folder,
                     contentDescription = "Variables"
                 )
             }
@@ -248,7 +243,7 @@ fun Notebook(
                 Surface(
                     modifier = Modifier.height(56.dp).fillMaxWidth(),
                     color = MaterialTheme.colorScheme.surface,
-                    elevation = 1.dp
+                    shadowElevation = 1.dp
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -259,7 +254,7 @@ fun Notebook(
                             text = "Variables (${
                                 varRepository.getAllNames().size
                             })",
-                            style = MaterialTheme.typography.h5,
+                            style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Button(onClick = { showVariablePanel = false }) {
@@ -281,7 +276,7 @@ fun Notebook(
                         Surface(
                             modifier = Modifier.fillMaxWidth().height(36.dp).padding(4.dp),
                             color = MaterialTheme.colorScheme.surface,
-                            elevation = 0.dp
+                            shadowElevation = 0.dp
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -290,7 +285,7 @@ fun Notebook(
                             ) {
                                 Text(
                                     text = name,
-                                    style = MaterialTheme.typography.body1,
+                                    style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 // Insert variable into selected cell

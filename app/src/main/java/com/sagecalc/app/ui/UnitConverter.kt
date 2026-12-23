@@ -1,6 +1,5 @@
 package com.sagecalc.app.ui
 
-import androidx.compose.foundation.layout.Arrangement.AlignStart
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -190,7 +189,7 @@ fun UnitConverterScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().height(56.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -199,11 +198,11 @@ fun UnitConverterScreen(
             ) {
                 Text(
                     text = "Convert $selectedCategory",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Button(onClick = { showHistory = true }) {
-                    Text("History", style = MaterialTheme.typography.body1)
+                    Text("History", style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }
@@ -222,7 +221,7 @@ fun UnitConverterScreen(
                     selected = selectedCategory == category,
                     onClick = { selectedCategory = category }
                 ) {
-                    Text(category, style = MaterialTheme.typography.body1)
+                    Text(category, style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }
@@ -231,7 +230,7 @@ fun UnitConverterScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().padding(8.dp),
             color = MaterialTheme.colorScheme.surface,
-            elevation = 1.dp
+            shadowElevation = 1.dp
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -271,7 +270,7 @@ fun UnitConverterScreen(
                         Text(outputUnit, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5))
                     }
 
-                    Text("=", style = MaterialTheme.typography.body1, color = MaterialTheme.colorScheme.onSurface)
+                    Text("=", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
 
                     Box(
                         modifier = Modifier.width(80.dp).height(40.dp),
@@ -303,7 +302,7 @@ fun UnitConverterScreen(
         if (showHistory) {
             Surface(
                 modifier = Modifier.fillMaxSize().background(color = MaterialTheme.colorScheme.surface),
-                elevation = 2.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -312,7 +311,7 @@ fun UnitConverterScreen(
                 ) {
                     Text(
                         text = "Conversion History",
-                        style = MaterialTheme.typography.h5,
+                        style = MaterialTheme.typography.headlineSmall,
                         modifier = Modifier.padding(8.dp)
                     )
                     // Show last 5 conversions

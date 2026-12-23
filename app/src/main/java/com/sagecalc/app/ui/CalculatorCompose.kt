@@ -1,13 +1,11 @@
 package com.sagecalc.app
 
-import androidx.compose.foundation.Button
-import androidx.compose.foundation.layout.Arrangement.AlignTop
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberClickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -23,14 +21,12 @@ import androidx.compose.ui.focus.requestFocus
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.keyEvent
 import androidx.compose.layout.size
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.remember
-import androidx.compose.ui.semantics.contentDescription
 import com.sagecalc.app.domain.ExactValue
 import com.sagecalc.app.domain.calculationHistory
 import com.sagecalc.app.engine.OfflineSympyEngine
@@ -66,7 +62,7 @@ fun SageCalcApp() {
         modifier = Modifier
             .fillMaxSize()
             .background(colorScheme.background),
-        verticalArrangement = AlignTop,
+        verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ) {
         // Toolbar / Mode toggle
@@ -76,7 +72,7 @@ fun SageCalcApp() {
                 .height(56.dp)
                 .padding(8.dp),
             color = colorScheme.surface,
-            elevation = 2.dp
+            shadowElevation = 2.dp
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -85,7 +81,7 @@ fun SageCalcApp() {
             ) {
                 Text(
                     text = "SageCalc",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleLarge,
                     color = colorScheme.onSurface
                 )
 
@@ -95,7 +91,7 @@ fun SageCalcApp() {
                     modifier = Modifier.size(32.dp)
                 ) {
                     Icon(
-                        imageVector = androidx.compose.material3.icons.filled.Outline,
+                        imageVector = androidx.compose.material.icons.filled.Info,
                         contentDescription = "Toggle mode"
                     )
                 }
@@ -118,10 +114,10 @@ fun SageCalcApp() {
                 font = if (display.contains("i") || display.contains("π") || display.contains("e")) context.resources.font
                     else androidx.compose.ui.text.font.Font(
                         family = "sans-serif-medium",
-                        weight = androidx.compose.ui.text.FontWeight.Normal
+                        weight = androidx.compose.ui.text.font.FontWeight.Normal
                     ),
                 color = colorScheme.onSurface,
-                style = MaterialTheme.typography.h4,
+                style = MaterialTheme.typography.headlineMedium,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -131,7 +127,7 @@ fun SageCalcApp() {
             Surface(
                 modifier = Modifier.fillMaxWidth().height(80.dp).padding(8.dp),
                 color = colorScheme.surface,
-                elevation = 1.dp
+                shadowElevation = 1.dp
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -148,7 +144,7 @@ fun SageCalcApp() {
                                 .fillMaxWidth()
                                 .padding(4.dp)
                                 .clickable { /* reuse entry */ },
-                            style = MaterialTheme.typography.body2,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = colorScheme.onSurface.copy(alpha = 0.7)
                         )
                     }
