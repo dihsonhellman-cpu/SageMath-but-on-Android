@@ -25,5 +25,3 @@ espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref =
 chaquopy = { module = "com.chaquopy:chaquopy", version.ref = "chaquopy" }
 
 [plugins]
-kotlin-android = { id = "com.android.application", flex = 1 }
-kotlin-android-extensions = { id = "org.jetbrains.kotlin.android", flex = 1 }
