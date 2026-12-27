@@ -80,7 +80,7 @@ def _number(value):
 
 def plot2d(expression, variable="x", minimum="-10", maximum="10", samples="401"):
     try:
-        lo, hi, count = float(minimum), float(maximum), max(20, min(2000, int(samples)))
+        lo, hi, count = float(minimum), float(maximum), max(2, min(2000, int(samples)))
         if not math.isfinite(lo) or not math.isfinite(hi) or lo >= hi: raise ValueError("Invalid x range")
         symbol = sp.Symbol(variable)
         fn = sp.lambdify(symbol, _parse(expression, variable), modules=["math"])
