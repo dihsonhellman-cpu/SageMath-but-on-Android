@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -29,7 +30,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,11 +43,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!Python.isStarted()) Python.start(AndroidPlatform(this))
-        setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
-                SageCalcApp()
-            }
-        }
+        setContent { MaterialTheme(colorScheme = darkColorScheme()) { SageCalcApp() } }
     }
 }
 
@@ -68,8 +64,7 @@ fun SageCalcApp() {
             busy = true
             val output = withContext(Dispatchers.IO) {
                 try {
-                    Python.getInstance().getModule("sagecalc")
-                        .callAttr(operation, input, symbol).toString()
+                    Python.getInstance().getModule("sagecalc").callAttr(operation, input, symbol).toString()
                 } catch (error: Throwable) {
                     "Error: ${error.message ?: error.javaClass.simpleName}"
                 }
@@ -81,16 +76,11 @@ fun SageCalcApp() {
     }
 
     val actions = listOf(
-        "Evaluate" to "evaluate",
-        "Simplify" to "simplify",
-        "Factor" to "factor",
-        "Expand" to "expand",
-        "Differentiate" to "differentiate",
-        "Integrate" to "integrate",
-        "Solve" to "solve",
-        "Determinant" to "matrix_det",
-        "Matrix inverse" to "matrix_inverse",
-        "Integer factorization" to "factorint",
+        "Evaluate" to "evaluate", "Simplify" to "simplify",
+        "Factor" to "factor", "Expand" to "expand",
+        "Differentiate" to "differentiate", "Integrate" to "integrate",
+        "Solve" to "solve", "Determinant" to "matrix_det",
+        "Matrix inverse" to "matrix_inverse", "Integer factorization" to "factorint",
         "Prime test" to "is_prime"
     )
 
@@ -101,33 +91,20 @@ fun SageCalcApp() {
         ) {
             Text("SageCalc", fontSize = 30.sp, fontWeight = FontWeight.Bold)
             Text("Android computer algebra", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("Engine: embedded Python + SymPy · works offline", fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.primary)
-
+            Text("Engine: embedded Python + SymPy · works offline", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
             OutlinedTextField(
-                value = expression,
-                onValueChange = { expression = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Expression") },
-                minLines = 2,
+                value = expression, onValueChange = { expression = it },
+                modifier = Modifier.fillMaxWidth(), label = { Text("Expression") }, minLines = 2,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii)
             )
             OutlinedTextField(
-                value = variable,
-                onValueChange = { variable = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Variable (for calculus and solving)") },
-                singleLine = true
+                value = variable, onValueChange = { variable = it },
+                modifier = Modifier.fillMaxWidth(), label = { Text("Variable (for calculus and solving)") }, singleLine = true
             )
-
             actions.chunked(2).forEach { pair ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { (label, operation) ->
-                        Button(
-                            onClick = { runOperation(operation) },
-                            enabled = !busy,
-                            modifier = Modifier.weight(1f)
-                        ) { Text(label) }
+                        Button(onClick = { runOperation(operation) }, enabled = !busy, modifier = Modifier.weight(1f)) { Text(label) }
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -140,22 +117,15 @@ fun SageCalcApp() {
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { expression = ""; result = "" }, modifier = Modifier.weight(1f)) {
-                    Text("Clear")
-                }
-                OutlinedButton(onClick = { history = emptyList() }, modifier = Modifier.weight(1f)) {
-                    Text("Clear history")
-                }
+                OutlinedButton(onClick = { expression = ""; result = "" }, modifier = Modifier.weight(1f)) { Text("Clear") }
+                OutlinedButton(onClick = { history = emptyList() }, modifier = Modifier.weight(1f)) { Text("Clear history") }
             }
             if (history.isNotEmpty()) {
                 Text("Recent calculations", fontWeight = FontWeight.SemiBold)
-                history.forEach { entry ->
-                    Text(entry, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                history.forEach { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Spacer(Modifier.height(12.dp))
-            Text("SymPy provides offline symbolic algebra. This is not a full SageMath runtime; online SageCell integration remains a separate step.",
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("SymPy provides offline symbolic algebra. This is not a full SageMath runtime; online SageCell integration remains a separate step.", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
