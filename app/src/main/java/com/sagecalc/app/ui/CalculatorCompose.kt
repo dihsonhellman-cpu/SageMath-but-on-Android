@@ -1,41 +1,90 @@
-package com.sagecalc.app.ui
-
-import androidx.compose.foundation.background
+package com.sagecalc.app
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import java.math.BigInteger
+import java.math.BigDecimal
+import com.sagecalc.app.domain.Option
+
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.requestFocus
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.layout.size
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
 import com.sagecalc.app.domain.ExactValue
-import com.sagecalc.app.engine.CasEngine
+import com.sagecalc.app.domain.calculationHistory
 import com.sagecalc.app.engine.OfflineSympyEngine
-import java.math.RoundingMode
+import com.sagecalc.app.engine.CasEngine
+import com.sagecalc.app.ui.theme.DarkColorScheme
+import com.sagecalc.app.ui.theme.Theme
+import kotlin.math.abs
+import kotlin.math.max
 
 @Composable
-fun CalculatorCompose(engine: CasEngine = remember { OfflineSympyEngine() }) {
+fun SageCalcApp() {
+    val context = LocalContext.current
+    val colorScheme = if (context.resources.configuration.isNightMode()) DarkColorScheme else MaterialTheme.colorScheme
+    val theme = Theme(colorScheme)
+
     // Calculator state
     var displayString by remember { mutableStateOf("0") }
-    var history by remember { mutableStateOf<List<String>>(emptyList()) }
-    var precision by remember { mutableStateOf(50) }
+    var waitingForOperand by remember { mutableStateOf(false) }
+    var lastOperator by remember { mutableStateOf<Option<String>>(none) }
+    var history by remember { mutableStateOf<List<String>>([]) }
+    var precision by remember { mutableStateOf(50) } // digits after decimal
+
+    // Engine
+    val engine: CasEngine = remember { OfflineSympyEngine() }
+
+    // Number buttons
+    val numButtons = listOf("7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "Del")
+
+    // Operator buttons
+    val opButtons = listOf("+", "-", "×", "÷", "^", "√", "sin", "cos", "tan", "log", "ln", "π", "e", "(", ")", "Ans")
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(colorScheme.background),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ) {
-        // Toolbar
+        // Toolbar / Mode toggle
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
                 .padding(8.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = colorScheme.surface,
             shadowElevation = 2.dp
         ) {
             Row(
@@ -46,36 +95,51 @@ fun CalculatorCompose(engine: CasEngine = remember { OfflineSympyEngine() }) {
                 Text(
                     text = "SageCalc",
                     style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = colorScheme.onSurface
                 )
+
+                // Mode toggle button
+                Button(
+                    onClick = { /* toggle mode */ },
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = androidx.compose.material.icons.filled.Info,
+                        contentDescription = "Toggle mode"
+                    )
+                }
             }
         }
 
         // Display area
-        Text(
-            text = if (displayString.length > 50) {
-                "${displayString.substring(0, 47)}..."
-            } else {
-                displayString
-            },
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            fontSize = 32.sp,
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 1
-        )
+                .height(120.dp)
+                .padding(8.dp),
+            contentAlignment = Alignment.CenterEnd
+        ) {
+            // Display with history preview
+            var display by remember { mutableStateOf(displayString) }
+            Text(
+                text = if (display.length > 50) "${display.substring(0, 47)}..." else display,
+                modifier = Modifier.size(width = max(MinWidth.Unspecated, 350.dp)),
+                font = if (display.contains("i") || display.contains("π") || display.contains("e")) context.resources.font
+                    else androidx.compose.ui.text.font.Font(
+                        family = "sans-serif-medium",
+                        weight = androidx.compose.ui.text.font.FontWeight.Normal
+                    ),
+                color = colorScheme.onSurface,
+                style = MaterialTheme.typography.headlineMedium,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
 
-        // History preview
+        // History preview - small scrollable area
         if (history.isNotEmpty()) {
             Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(80.dp)
-                    .padding(8.dp),
-                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth().height(80.dp).padding(8.dp),
+                color = colorScheme.surface,
                 shadowElevation = 1.dp
             ) {
                 Column(
@@ -83,165 +147,149 @@ fun CalculatorCompose(engine: CasEngine = remember { OfflineSympyEngine() }) {
                     verticalArrangement = Arrangement.Start,
                     horizontalAlignment = Alignment.Start
                 ) {
-                    history.takeLast(3).reversed().forEach { entry ->
+                    // Show last 3 history entries
+                    history.takeLast(3).reversed().mapIndexed { entry, idx ->
                         Text(
                             text = entry,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(4.dp),
+                                .padding(4.dp)
+                                .clickable { /* reuse entry */ },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7)
+                            color = colorScheme.onSurface.copy(alpha = 0.7)
                         )
                     }
                 }
             }
         }
 
-        // Number buttons
-        val numButtonLabels = listOf("7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "Del")
-        val numRows = listOf(
-            listOf("7", "8", "9"),
-            listOf("4", "5", "6"),
-            listOf("1", "2", "3"),
-            listOf("0", ".", "Del")
+        // Buttons - Standard + Scientific grid
+        // Number and operator grid
+        val allButtons = numButtons + opButtons
+
+        val buttonWidth = (minOf(maxOf(allButtons.map { it.length }) * 24.dp, (minOf(context.resources.displayWidth, 400.dp) - 48.dp) / 4))
+        val buttonHeight = 56.dp
+
+        val standardGrid = intArrayOf(
+            0 to 6 to "7", 0 to 7 to "8", 0 to 8 to "9",
+            1 to 4 to "4", 1 to 5 to "5", 1 to 6 to "6",
+            2 to 1 to "1", 2 to 2 to "2", 2 to 3 to "3",
+            3 to 0 to "0", 3 to "." to ".", 3 to "Del" to "Del"
         )
 
-        numRows.forEach { row ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                row.forEach { label ->
-                    Button(
-                        onClick = { onKeyPress(label) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+        val scientificGrid = intArrayOf(
+            0 to 0 to "sin", 0 to 1 to "cos", 0 to 2 to "tan", 0 to 3 to "^",
+            1 to 0 to "log", 1 to 1 to "ln", 1 to 2 to "π", 1 to 3 to "e",
+            2 to 0 to "(", 2 to 1 to ")", 2 to 2 to "Ans", 2 to 3 to "Del"
+        )
+
+        // Standard mode row
+        val standardRows = 4
+        val standardCols = 4
+
+        // We'll create a single grid that shows standard buttons
+        var currentMode by remember { mutableStateOf("standard") }
+
+        // Button row builder
+        fun ButtonGrid(
+            items: IntArray,
+            mode: String,
+            onPress: (String) -> Unit
+        ) {
+            val rows = if (mode == "scientific") 4 else 4
+            val cols = if (mode == "standard") 4 else 5
+
+            GridCellRow(
+                rows = rows,
+                cols = cols,
+                buttonWidth = buttonWidth,
+                buttonHeight = buttonHeight,
+                items = items,
+                onPress = onPress,
+                theme = theme,
+                colorScheme = colorScheme
+            )
+        }
+
+        // Standard button layout (4 rows x 4 cols, last row has 0 . Del)
+        // Row 0: 7 8 9 +
+        // Row 1: 4 5 6 -
+        // Row 2: 1 2 3 *
+        // Row 3: 0 . = (but we use × and ÷)
+
+        // Actually let me use a simpler approach - let me just write the full grid
+
+        // Standard grid: 7 rows, each with varying columns
+        // Row 0: 7, 8, 9, +
+        // Row 1: 4, 5, 6, -
+        // Row 2: 1, 2, 3, ×
+        // Row 3: 0, ., =, ÷
+        // Row 4: (scientific functions)
+
+        // For now, standard grid only
+        ButtonGrid(
+            items = standardGrid,
+            mode = "standard",
+            onPress = { label ->
+                when {
+                    label == "Del" -> {
+                        displayString = if (displayString.length > 1) displayString.dropLast() else "0"
+                    }
+                    label == "=" -> {
+                        // Evaluate expression
+                        try {
+                            val result = engine.evaluate(displayString)
+                            displayString = when {
+                                result.isExactFraction -> result.fraction.toString()
+                                result.isBigInt -> result.bigInt.toString()
+                                else -> result.decimal.toString()
+                            }
+                            history = history + [s"$displayString = ${displayString}"]
+                        } catch (e: Exception) {
+                            displayString = "Error"
+                        }
+                    }
+                    else -> {
+                        if (displayString == "0" || displayString == "Error") {
+                            displayString = label
+                        } else {
+                            displayString += label
+                        }
                     }
                 }
             }
-        }
+        )
 
-        // Operator buttons
-        val opRow = listOf("+", "-", "×", "÷", "^", "√", "sin", "cos", "tan", "log", "ln", "π", "e", "(", ")", "Ans")
-        // First row of operators (row separator)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            opRow.take(4).forEach { label ->
-                Button(
-                    onClick = { onOpPress(label) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(56.dp)
-                ) {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+        // Scientific grid (toggle)
+        ButtonGrid(
+            items = scientificGrid,
+            mode = "scientific",
+            onPress = { label ->
+                // Scientific functions
+                when (label) {
+                    "Del" -> {
+                        displayString = if (displayString.length > 1) displayString.dropLast() else "0"
+                    }
+                    "=" -> {
+                        try {
+                            val result = engine.evaluate(displayString)
+                            displayString = when {
+                                result.isExactFraction -> result.fraction.toString()
+                                result.isBigInt -> result.bigInt.toString()
+                                else -> result.decimal.toString()
+                            }
+                            history = history + [s"$displayString = ${displayString}"]
+                        } catch (e: Exception) {
+                            displayString = "Error"
+                        }
+                    }
+                    else -> {
+                        displayString += "(" + label + ")"
+                    }
                 }
             }
-        }
-        // Second row of operators
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            opRow.drop(4).take(4).forEach { label ->
-                Button(
-                    onClick = { onOpPress(label) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(56.dp)
-                ) {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Evaluate / clear buttons
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            Button(
-                onClick = { onEvaluate() },
-                modifier = Modifier
-                    .weight(1f)
-                    .height(56.dp)
-            ) {
-                Text("Evaluate", style = MaterialTheme.typography.bodyLarge)
-            }
-            Button(
-                onClick = { displayString = "0" },
-                modifier = Modifier
-                    .weight(1f)
-                    .height(56.dp)
-            ) {
-                Text("Clear", style = MaterialTheme.typography.bodyLarge)
-            }
-        }
-    }
-
-    fun onKeyPress(label: String) {
-        if (label == "Del") {
-            displayString = if (displayString.length > 1) displayString.dropLast() else "0"
-        } else {
-            if (displayString == "0" || displayString == "Error") {
-                displayString = label
-            } else {
-                displayString += label
-            }
-        }
-    }
-
-    fun onOpPress(label: String) {
-        // Insert operator for SymPy parsing
-        if (displayString == "0") {
-            displayString = label
-        } else {
-            displayString += " " + label
-        }
-    }
-
-    fun onEvaluate() {
-        val input = displayString.trim()
-        if (input.isEmpty()) {
-            displayString = "Error"
-            return
-        }
-        try {
-            val result = engine.evaluate(input)
-            displayString = when {
-                result.fraction.isDefined -> result.fraction.get.toString()
-                result.bigInt.isDefined -> result.bigInt.get.toString()
-                result.decimal.isDefined -> result.decimal.get.setScale(precision, RoundingMode.HALF_UP).toPlainString()
-                else -> result.symbolic.get
-            }
-            history = history + listOf(input + " = " + displayString)
-        } catch (e: Exception) {
-            displayString = "Error"
-        }
+        )
     }
 }
