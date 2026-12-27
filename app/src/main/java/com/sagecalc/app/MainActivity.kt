@@ -1,180 +1,161 @@
 package com.sagecalc.app
 
 import android.os.Bundle
-import android.view.KeyboardOptions
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.Alignment
-import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.dp
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(b: Bundle?) {
-        super.onCreate(b)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         if (!Python.isStarted()) Python.start(AndroidPlatform(this))
         setContent {
-            MaterialTheme {
-                CalcUI()
+            MaterialTheme(colorScheme = darkColorScheme()) {
+                SageCalcApp()
             }
         }
     }
 }
 
 @Composable
-fun CalcUI() {
-    var displayString by remember { mutableStateOf("0") }
+fun SageCalcApp() {
+    var expression by remember { mutableStateOf("factor(x^2 - 1)") }
+    var variable by remember { mutableStateOf("x") }
+    var result by remember { mutableStateOf("Ready. Enter an expression and choose an operation.") }
     var history by remember { mutableStateOf(emptyList<String>()) }
-    var precision: Int = 50
-    val py = remember { Python.getInstance() }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.Start
-    ) {
-        Text(
-            text = "SageCalc",
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-
-        OutlinedTextField(
-            value = displayString,
-            onValueChange = { displayString = it },
-            modifier = Modifier.fillMaxWidth().height(80.dp),
-            placeholder = { Text("Enter expression", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5)) },
-            readOnly = false,
-            keyboardOptions = android.view.KeyboardOptions(
-                keyboardType = KeyboardOptions.TYPE_CLASS_NUMBER,
-                softInputMode = KeyboardOptions.IME_FLAG_NO_EXTENSIONS
-            )
-        )
-
-        val numRows = listOf(
-            listOf("7", "8", "9", "+"),
-            listOf("4", "5", "6", "-"),
-            listOf("1", "2", "3", "×"),
-            listOf("0", ".", "=", "÷")
-        )
-
-        numRows.forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(4.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                row.forEach { label ->
-                    OutlinedButton(
-                        onClick = { onKeyPress(label) },
-                        modifier = Modifier.weight(1f).height(56.dp)
-                    ) {
-                        Text(text = label)
-                    }
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            buttons(listOf("sin", "cos", "tan", "^"))
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            buttons(listOf("√", "log", "ln", "π"))
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            buttons(listOf("e", "(", ")", "Ans"))
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        if (history.isNotEmpty()) {
-            Text(
-                text = "History (last 3):",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7)
-            )
-            history.takeLast(3).reversed().forEach { entry ->
-                Text(
-                    text = entry,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5),
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1
-                )
-            }
-        }
-
-        var result by remember { mutableStateOf<String?>(null) }
-        result?.takeIf { it != "0" && it != "Error" }?.let { r ->
-            Text(
-                text = "= $r",
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-    }
-
-    fun buttons(labels: List<String>) {
-        labels.forEach { label ->
-            OutlinedButton(
-                onClick = { onKeyPress(label) },
-                modifier = Modifier.weight(1f).height(56.dp)
-            ) {
-                Text(text = label)
-            }
-        }
-    }
-
-    fun onKeyPress(label: String) {
-        when (label) {
-            "=" -> {
-                val input = displayString.trim()
-                if (input.isEmpty() || input == "0") {
-                    displayString = "Enter an expression"
-                    return@onKeyPress
-                }
+    fun runOperation(operation: String) {
+        val input = expression.trim()
+        if (input.isEmpty() || busy) return
+        val symbol = variable.trim().ifEmpty { "x" }
+        scope.launch {
+            busy = true
+            val output = withContext(Dispatchers.IO) {
                 try {
-                    val m = py.getModule("sympy")
-                    val x = m.callAttr("symbols", "x")
-                    val d = py.getBuiltins().callAttr("dict")
-                    d.callAttr("__setitem__", "x", x)
-                    val expr = py.getModule("sympy.parsing.sympy_parser").callAttr("parse_expr", input, d)
-                    val result = expr.callAttr("doit")
-                    displayString = result.toString()
-                    history = listOf(input + " = " + displayString) + history
-                } catch (ex: Exception) {
-                    displayString = "Error: ${ex.message}"
-                    history = listOf(input + " = Error") + history
+                    Python.getInstance().getModule("sagecalc")
+                        .callAttr(operation, input, symbol).toString()
+                } catch (error: Throwable) {
+                    "Error: ${error.message ?: error.javaClass.simpleName}"
                 }
             }
-            "Del" -> {
-                displayString = if (displayString.length > 1) displayString.dropLast() else "0"
-            }
-            else -> {
-                if (displayString == "0" || displayString == "Error") {
-                    displayString = label
-                } else {
-                    displayString += label
+            result = output
+            history = (listOf("$input  →  $output") + history).take(20)
+            busy = false
+        }
+    }
+
+    val actions = listOf(
+        "Evaluate" to "evaluate",
+        "Simplify" to "simplify",
+        "Factor" to "factor",
+        "Expand" to "expand",
+        "Differentiate" to "differentiate",
+        "Integrate" to "integrate",
+        "Solve" to "solve",
+        "Determinant" to "matrix_det",
+        "Matrix inverse" to "matrix_inverse",
+        "Integer factorization" to "factorint",
+        "Prime test" to "is_prime"
+    )
+
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text("SageCalc", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+            Text("Android computer algebra", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Engine: embedded Python + SymPy · works offline", fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.primary)
+
+            OutlinedTextField(
+                value = expression,
+                onValueChange = { expression = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Expression") },
+                minLines = 2,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii)
+            )
+            OutlinedTextField(
+                value = variable,
+                onValueChange = { variable = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Variable (for calculus and solving)") },
+                singleLine = true
+            )
+
+            actions.chunked(2).forEach { pair ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.forEach { (label, operation) ->
+                        Button(
+                            onClick = { runOperation(operation) },
+                            enabled = !busy,
+                            modifier = Modifier.weight(1f)
+                        ) { Text(label) }
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
+            if (busy) Text("Calculating…", color = MaterialTheme.colorScheme.primary)
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Result", fontWeight = FontWeight.SemiBold)
+                    Text(result, fontSize = 18.sp)
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { expression = ""; result = "" }, modifier = Modifier.weight(1f)) {
+                    Text("Clear")
+                }
+                OutlinedButton(onClick = { history = emptyList() }, modifier = Modifier.weight(1f)) {
+                    Text("Clear history")
+                }
+            }
+            if (history.isNotEmpty()) {
+                Text("Recent calculations", fontWeight = FontWeight.SemiBold)
+                history.forEach { entry ->
+                    Text(entry, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Text("SymPy provides offline symbolic algebra. This is not a full SageMath runtime; online SageCell integration remains a separate step.",
+                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
