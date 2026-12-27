@@ -288,14 +288,20 @@ private fun runSageCell(code: String): String {
         val raw = stream.bufferedReader().use { it.readText() }
         if (status !in 200..299) return "SageCell HTTP $status: $raw"
         val json = JSONObject(raw)
-        if (json.optBoolean("success", true).not()) return json.optString("error", raw)
-        val data = json.optJSONArray("data") ?: return raw
+        if (!json.optBoolean("success", true)) return json.optString("error", json.optString("stderr", raw))
         val chunks = mutableListOf<String>()
-        for (i in 0 until data.length()) {
-            val item = data.optJSONObject(i) ?: continue
-            listOf("stdout", "stderr", "text", "html").forEach { key ->
-                val value = item.optString(key, "")
-                if (value.isNotBlank() && value != "null") chunks.add(value)
+        listOf("stdout", "stderr").forEach { key ->
+            val value = json.optString(key, "")
+            if (value.isNotBlank() && value != "null") chunks.add(value)
+        }
+        val data = json.optJSONArray("data")
+        if (data != null) {
+            for (i in 0 until data.length()) {
+                val item = data.optJSONObject(i) ?: continue
+                listOf("stdout", "stderr", "text", "html").forEach { key ->
+                    val value = item.optString(key, "")
+                    if (value.isNotBlank() && value != "null") chunks.add(value)
+                }
             }
         }
         chunks.joinToString("\n").ifBlank { raw }
