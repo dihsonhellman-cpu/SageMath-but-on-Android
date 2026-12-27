@@ -1,16 +1,15 @@
 # SageCalc for Android
 
-SageCalc is an Android computer-algebra app built with Kotlin, Jetpack Compose, Chaquopy and SymPy.
+SageCalc is an Android computer-algebra application built with Kotlin, Jetpack Compose, Chaquopy and SymPy.
 
-## Current working core
-- Offline SymPy evaluation and simplification
-- Polynomial factorization and expansion
+## Current features
+- Offline SymPy evaluation, simplification, factorization and expansion
 - Symbolic differentiation, integration and equation solving
-- Matrix determinant and inverse
-- Integer factorization and primality testing
-- Calculation history
-
-The active application is under `app/src/main`. The original 19-file Kotlin UI/domain implementation has been preserved under `oldcode/` for reference; it was not buildable as committed, so it is not included in the active Gradle source set. The current launcher uses a clean Compose UI and a real embedded SymPy module.
+- Matrix determinant and inverse; integer factorization and primality testing
+- Stateful notebook cells with symbolic assignments, run-cell and run-all
+- Offline 2D function plotting with sampled curves and configurable x range
+- Optional online code execution through the public SageCell service
+- Android debug APK built by GitHub Actions
 
 ## Build
 
@@ -20,6 +19,6 @@ The active application is under `app/src/main`. The original 19-file Kotlin UI/d
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Important scope note
+## Engine scope and privacy
 
-SymPy is an offline computer algebra system, not a full SageMath runtime. Online SageCell support is not yet implemented. The app must not label SymPy results as results from SageMath.
+Offline symbolic calculations use SymPy, not a bundled full SageMath runtime. The SageCell tab sends code to the public SageCell service over HTTPS; do not submit passwords, API keys, or private data. Notebook cells support symbolic expressions and assignments; they do not execute arbitrary Python scripts. The original 19-file legacy UI/domain source is preserved under `oldcode/` as a reference and is not part of the active build because that implementation did not compile.
