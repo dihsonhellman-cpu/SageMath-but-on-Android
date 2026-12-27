@@ -60,7 +60,7 @@ def notebook_cell(code, variable="x"):
         text = code.strip()
         if not text: return ""
         # Notebook assignment support; only symbolic expressions are evaluated.
-        match = re.fullmatch(r"([A-Za-z_]\\w*)\\s*=\\s*(.+)", text, re.S)
+        match = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*(.+)", text, re.S)
         if match:
             name, rhs = match.group(1), match.group(2)
             if name in {"pi", "e", "I", "sin", "cos", "log"}:
